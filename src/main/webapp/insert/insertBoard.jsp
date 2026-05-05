@@ -23,6 +23,5 @@
     </form>
     <a href="index.jsp" class="nav-link">취소하고 돌아가기</a>
 </div>
-
 </body>
 </html>

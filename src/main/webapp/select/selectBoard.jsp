@@ -23,15 +23,29 @@
         <p><%= boardContent %>
         </p>
 
-        <form action="deleteBoard" method="post">
-            <input type="hidden" name="boardTitle" value="<%= boardTitle %>"/>
-            <button type="submit" class="btn-primary btn-submit">삭제하기</button>
-        </form>
+        <div class="btn-group" role="group" aria-label="Basic example">
+            <form action="deleteBoard" method="post">
+                <input type="hidden" name="boardTitle" value="<%= boardTitle %>"/>
+                <button type="submit" class="btn-primary btn-submit">삭제하기</button>
+            </form>
+
+            <form action="./update/updateBoard.jsp" method="post">
+                <input type="hidden" name="boardTitle" value="<%= boardTitle %>">
+                <input type="hidden" name="boardContent" value="<%= boardContent %>">
+                <button type="submit" class="nav-link">
+                    수정하기
+                </button>
+            </form>
+        </div>
+
+
+        <a href="index.jsp" class="nav-link">취소하고 돌아가기</a>
         <%
             }
         } else {
         %>
         <p class="empty-msg">등록된 게시글이 없습니다.</p>
+        <a href="index.jsp" class="nav-link">취소하고 돌아가기</a>
         <%
             }
         %>

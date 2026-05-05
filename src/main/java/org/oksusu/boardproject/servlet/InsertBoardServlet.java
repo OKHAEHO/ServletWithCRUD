@@ -9,11 +9,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import org.oksusu.boardproject.repository.BoardRepository;
+import org.oksusu.boardproject.service.BoardService;
 
 
 @WebServlet("/insertBoard")
 public class InsertBoardServlet extends HttpServlet {
-    private static BoardRepository boardRepository = new BoardRepository();
+    private static BoardService boardService = new BoardService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -30,7 +31,7 @@ public class InsertBoardServlet extends HttpServlet {
         String boardTitle = req.getParameter("boardTitle");
         String boardContent = req.getParameter("boardContent");
 
-        boardRepository.insertBoard(boardTitle, boardContent);
+        boardService.insertBoard(boardTitle, boardContent);
 
         req.setAttribute("boardTitle", boardTitle);
         req.setAttribute("boardContent", boardContent);
